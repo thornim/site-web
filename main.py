@@ -4,10 +4,6 @@ import json
 
 app = FastAPI(title="API Recommandations Alzheimer")
 
-origins = [
-    "https://thornim.github.io"
-]
-
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
