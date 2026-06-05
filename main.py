@@ -5,7 +5,7 @@ import json
 app = FastAPI(title="API Recommandations Alzheimer")
 
 origins = [
-    "http://127.0.0.1:8000/api/recommandations"
+    "https://thornim.github.io"
 ]
 
 app.add_middleware(
