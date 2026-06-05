@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test API Recommandations Alzheimer</title>
+  <style>
+    body {
+      font-family: Arial, Verdana, sans-serif;
+      background-color: #f4f4f4;
+      color: #222222;
+      margin: 0;
+      padding: 0;
+    }
+    .site-header {
+      background-color: #2c6e49;
+      padding: 15px 30px;
+      color: white;
+    }
+    .header-profil {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    .logo-profil {
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid white;
+      background: white;
+    }
+    .header-profil h1 {
+      margin: 0;
+      font-size: 26px;
+      background: none;
+      padding: 0;
+      color: white;
+    }
+    #conteneur {
+      width: 80%;
+      margin: 20px auto;
+      background-color: white;
+      padding: 20px;
+      border: 1px solid #cccccc;
+    }
+    h2 {
+      color: #2c6e49;
+      border-bottom: 2px solid #2c6e49;
+      padding-bottom: 5px;
+    }
+    .intro {
+      text-align: center;
+      font-style: italic;
+      margin-bottom: 20px;
+    }
+    .formulaire-api {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+      margin: 25px 0;
+    }
+    .champ {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    label {
+      font-weight: bold;
+      color: #2c6e49;
+    }
+    select, input {
+      padding: 10px;
+      border: 1px solid #b7b7b7;
+      border-radius: 4px;
+      font-size: 15px;
+    }
+    .actions {
+      margin-top: 10px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    button {
+      background-color: #4c956c;
+      color: white;
+      border: 1px solid #2c6e49;
+      padding: 10px 16px;
+      cursor: pointer;
+      border-radius: 4px;
+      font-size: 15px;
+    }
+    button:hover {
+      background-color: #2c6e49;
+    }
+    #message {
+      margin: 15px 0;
+      font-weight: bold;
+    }
+    .resultats {
+      display: grid;
+      gap: 15px;
+    }
+    .carte {
+      border: 1px solid #dddddd;
+      background-color: #fafafa;
+      padding: 15px;
+      border-left: 5px solid #4c956c;
+    }
+    .carte h3 {
+      margin-top: 0;
+      color: #1f4f82;
+    }
+    .meta {
+      font-size: 14px;
+      color: #555555;
+      margin-bottom: 8px;
+    }
+    code {
+      background: #f0f0f0;
+      padding: 2px 6px;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-profil">
+      <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='white'/><path d='M31 59c-5-4-8-9-8-16 0-13 11-24 24-24 7 0 12 2 17 7 4 0 8 3 10 7 3 4 4 8 4 13 0 12-10 22-22 22H45l-8 7v-9c-2-1-4-2-6-4Z' fill='none' stroke='%232c6e49' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/><path d='M41 39v20M53 39v20M35 45h24M35 53h24' stroke='%234c956c' stroke-width='3' stroke-linecap='round'/><text x='50' y='88' font-size='20' text-anchor='middle' fill='%232c6e49' font-family='Arial'>HMD</text></svg>" alt="Logo HMD" class="logo-profil">
+      <h1>Test API Recommandations Alzheimer</h1>
+    </div>
+  </header>
+
+  <main id="conteneur">
+    <p class="intro">Cette page permet de tester l’API directement depuis le site avant de l’intégrer dans la version finale.</p>
+
+    <section>
+      <h2>Paramètres</h2>
+      <div class="champ">
+        <label for="apiUrl">URL de l’API</label>
+        <input type="text" id="apiUrl" value="http://127.0.0.1:8000/api/recommandations" />
+      </div>
+
+      <div class="formulaire-api">
+        <div class="champ">
+          <label for="categorie">Catégorie</label>
+          <select id="categorie">
+            <option value="">Toutes</option>
+            <option value="depistage">Dépistage</option>
+            <option value="diagnostic_precoce">Diagnostic précoce</option>
+            <option value="evaluation_initiale">Évaluation initiale</option>
+            <option value="diagnostic">Diagnostic</option>
+            <option value="examens">Examens</option>
+            <option value="orientation">Orientation</option>
+            <option value="annonce">Annonce</option>
+            <option value="prise_en_charge">Prise en charge</option>
+            <option value="interventions_non_medicamenteuses">Interventions non médicamenteuses</option>
+            <option value="aidants">Aidants</option>
+            <option value="suivi">Suivi</option>
+            <option value="securite">Sécurité</option>
+          </select>
+        </div>
+
+        <div class="champ">
+          <label for="sousCategorie">Sous-catégorie</label>
+          <input type="text" id="sousCategorie" placeholder="ex : plan_soins" />
+        </div>
+
+        <div class="champ">
+          <label for="public">Public</label>
+          <select id="public">
+            <option value="">Tous</option>
+            <option value="professionnel">Professionnel</option>
+            <option value="patient_aidant">Patient / aidant</option>
+            <option value="aidant">Aidant</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="btnRecherche">Tester l’API</button>
+        <button id="btnReset" type="button">Réinitialiser</button>
+      </div>
+
+      <p id="message"></p>
+    </section>
+
+    <section>
+      <h2>Résultats</h2>
+      <div id="resultats" class="resultats"></div>
+    </section>
+  </main>
+
+  <script src="js/api-test.js"></script>
+</body>
+</html>
